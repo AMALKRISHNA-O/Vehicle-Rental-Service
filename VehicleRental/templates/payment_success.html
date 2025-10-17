@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            text-align: center;
+            padding: 20px;
+            color: #fff;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            display: inline-block;
+            width: 50%;
+            max-width: 500px;
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            color: #444;
+            margin-bottom: 20px;
+        }
+        .success-message {
+            font-size: 18px;
+            color: #28a745;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .payment-id, .error {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .error {
+            color: #dc3545;
+        }
+        .home-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .home-link:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🎉 Payment Successful! 🎉</h2>
+        <p class="success-message">Thank you for your Booking. Your payment was successful!</p>
+        
+        <p class="payment-id"><strong>Payment ID:</strong> {{ payment_id }}</p>
+        
+        {% if booking_id %}
+            <p class="payment-id"><strong>Booking ID:</strong> {{ booking_id }}</p>
+        {% else %}
+            <p class="error">❌ Booking ID not found! Email may not be sent.</p>
+        {% endif %}
+        
+        <a href="{% url 'dash' %}" class="home-link">Go to Dashboard</a>
+    </div>
+</body>
+</html>

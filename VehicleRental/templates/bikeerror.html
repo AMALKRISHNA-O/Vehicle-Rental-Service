@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Error</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        /* Background & General Styling */
+        body {
+            background: linear-gradient(135deg, #ff7b7b, #ff3d3d);
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Error Box */
+        .error-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        /* Fade-in effect */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Error Icon with Shake Effect */
+        .error-icon {
+            font-size: 60px;
+            color: #d60000;
+            animation: shake 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes shake {
+            from { transform: rotate(-5deg); }
+            to { transform: rotate(5deg); }
+        }
+
+        /* Headline */
+        h2 {
+            color: #d60000;
+            font-weight: 600;
+        }
+
+        /* Error Messages */
+        .error-message {
+            color: #333;
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 15px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* Back Button */
+        .back-button {
+            background-color: #d60000;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: auto;
+        }
+
+        .back-button:hover {
+            background-color: #b30000;
+            transform: scale(1.05);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="error-box">
+        <div class="error-icon">🚫</div>
+        <h2>Booking Error</h2>
+
+        {% if error_messages %}
+            {% for message in error_messages %}
+                <p class="error-message">⚠️ {{ message }}</p>
+            {% endfor %}
+        {% else %}
+            <p class="error-message">Something went wrong. Please try again.</p>
+        {% endif %}
+
+        <button class="back-button" onclick="history.back()">🔙 Go Back</button>
+    </div>
+
+</body>
+</html>

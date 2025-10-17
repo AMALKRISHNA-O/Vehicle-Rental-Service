@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Book Your Van - Vehicle Rental</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/open-iconic-bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+  <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+  <link rel="stylesheet" href="{% static 'css/aos.css' %}">
+  <link rel="stylesheet" href="{% static 'css/ionicons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.css' %}">
+  <link rel="stylesheet" href="{% static 'css/jquery.timepicker.css' %}">
+  <link rel="stylesheet" href="{% static 'css/flaticon.css' %}">
+  <link rel="stylesheet" href="{% static 'css/icomoon.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  
+  <style>
+    /* Custom Enhancements */
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .booking-form {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-control {
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #ff7e5f, #feb47b);
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      transition: 0.3s ease-in-out;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(to right, #feb47b, #ff7e5f);
+      transform: scale(1.05);
+    }
+
+    .hero-wrap {
+      position: relative;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-wrap .overlay {
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .ftco-footer {
+      background: #222;
+      color: #fff;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    .ftco-footer a {
+      color: #ff7e5f;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">Vehicle<span>Rental</span></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="oi oi-menu"></span> Menu
+      </button>
+      <div class="collapse navbar-collapse" id="ftco-nav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a href="{% url 'van' %}" class="nav-link">Back to Dashboard</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- END nav -->
+
+  <section class="hero-wrap hero-wrap-2 js-fullheight" style="background-image: url('{% static 'images/bg_3.jpg' %}');" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+      <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-start">
+        <div class="col-md-9 ftco-animate pb-5">
+          <h1 class="mb-3 bread">Book Your Van</h1>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ftco-section bg-light">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <div class="booking-form">
+            <form action="{% url 'book_van' van.id %}" method="POST" enctype="multipart/form-data">
+              {% csrf_token %}
+              <h3 class="text-center mb-4">Book Your Van</h3>
+
+              <div class="form-group">
+                <label for="customer_name">Full Name</label>
+                <input type="text" class="form-control" id="customer_name" name="customer_name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="van">Booking Van</label>
+                <input type="text" class="form-control" id="van" name="van" value="{{ van.name }}" readonly>
+              </div>
+
+              <div class="form-group">
+                <label for="pickup_date">Pick-up Date</label>
+                <input type="date" class="form-control" id="pickup_date" name="pickup_date" required>
+              </div>
+
+              <div class="form-group">
+                <label for="return_date">Return Date</label>
+                <input type="date" class="form-control" id="return_date" name="return_date" required>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" class="form-control" id="email" name="email" required>
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" class="form-control" id="phone" name="phone" required>
+              </div>
+
+              <div class="form-group">
+                <label for="proof_image">Upload Proof (License, Aadhaar, etc.)</label>
+                <input type="file" class="form-control" id="proof_image" name="proof_image" accept="image/*" required>
+              </div>
+
+              <div class="form-group">
+                <button type="submit" class="btn btn-primary btn-block">Book Now</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="ftco-footer">
+    <p>&copy; 2025 Vehicle Rental. All Rights Reserved. <a href="#">Privacy Policy</a></p>
+  </footer>
+
+  <script src="{% static 'js/jquery.min.js' %}"></script>
+  <script src="{% static 'js/bootstrap.min.js' %}"></script>
+</body>
+
+</html>

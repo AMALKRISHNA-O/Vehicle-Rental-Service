@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Rental Service - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0F2027, #203A43, #2C5364);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Glassmorphic Container */
+        .container {
+            width: 400px;
+            padding: 40px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px);
+            text-align: center;
+            color: white;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .container:hover {
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #FFD700; /* Gold color for heading */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Input Fields */
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 16px;
+            margin: 14px 0;
+            border: none;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            outline: none;
+            transition: all 0.3s ease-in-out;
+            backdrop-filter: blur(5px);
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 0.35);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+            outline: none;
+        }
+
+        /* Buttons */
+        button {
+            width: 100%;
+            padding: 18px;
+            margin-top: 15px;
+            background: linear-gradient(135deg, #4CAF50, #2E8B57);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #45a049, #1D8348);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.1);
+        }
+
+        /* Forgot Password */
+        .forgot-password {
+            display: block;
+            margin-top: 12px;
+            color: white;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .forgot-password:hover {
+            color: #f1c40f;
+        }
+
+        /* Register Link */
+        .register-link {
+            margin-top: 20px;
+            font-size: 1rem;
+            color: white;
+        }
+
+        .register-link a {
+            color: #FFD700;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+            color: #FFC107;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .container {
+                width: 90%;
+                padding: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="{% url 'index' %}" class="back-btn">Home</a>
+
+    <div class="container">
+        {% if messages %}
+            <div class="alert">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <h2>User Login</h2>
+        <form id="loginForm" method="POST">
+            {% csrf_token %}
+            <input type="text" id="username" name="username" placeholder="Enter your username" required>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        {% comment %} <a href="#" class="forgot-password">Forgot Password?</a> {% endcomment %}
+
+        <p class="register-link">Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+    </div>
+
+</body>
+</html>

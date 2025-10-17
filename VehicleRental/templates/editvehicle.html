@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Vehicles | Vehicle Rental</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(145deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 60px;
+      border-radius: 25px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      width: 450px;
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    h1 {
+      color: #ffdd57;
+      font-size: 38px;
+      margin-bottom: 30px;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .button-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .button {
+      background: linear-gradient(135deg, #34e89e, #0f3443);
+      color: white;
+      padding: 16px 24px;
+      margin: 12px 0;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, background 0.3s ease;
+      width: 80%;
+      max-width: 300px;
+    }
+
+    .button:hover {
+      background: linear-gradient(135deg, #0f3443, #34e89e);
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        width: 90%;
+        padding: 40px;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      .button {
+        font-size: 16px;
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Edit Vehicles</h1>
+    <div class="button-container">
+      <button class="button" onclick="window.location.href='{% url 'edit_car' car.id %}'">Edit Car</button>
+      <button class="button" onclick="window.location.href='{% url 'edit_bike' bike.id %}'">Edit Bike</button>
+      <button class="button" onclick="window.location.href='{% url 'edit_van' van.id %}'">Edit Van</button>
+    </div>
+  </div>
+</body>
+</html>

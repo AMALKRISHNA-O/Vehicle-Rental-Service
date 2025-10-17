@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Manage Vehicle Rentals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: #ecf0f1;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        h1, h2 {
+            color: #f39c12;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(0, 0, 0, 0.2);
+            color: #ecf0f1;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        button, .report-links a, .logout-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            transition: transform 0.3s ease-in-out;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover, .report-links a:hover, .logout-btn:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, #2980b9, #3498db);
+        }
+
+        .approve-btn {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+
+        .approve-btn:hover {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+
+        .reject-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .reject-btn:hover {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .report-links {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .alert-container {
+            margin-top: 20px;
+        }
+
+        .alert {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .alert-success {
+            background: rgba(46, 204, 113, 0.1);
+            color: #27ae60;
+            border: 1px solid #27ae60;
+        }
+
+        .alert-danger {
+            background: rgba(231, 76, 60, 0.1);
+            color: #c0392b;
+            border: 1px solid #c0392b;
+        }
+
+        img {
+            max-width: 100px;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Dashboard - Vehicle Management</h1>
+
+        <div class="report-links">
+            <a href="{% url 'car_report' %}">Cars Report</a>
+            <a href="{% url 'bike_report' %}">Bikes Report</a>
+            <a href="{% url 'van_report' %}">Vans Report</a>
+        </div>
+
+        {% if messages %}
+            <div class="alert-container">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <button class="logout-btn" onclick="window.location.href='{% url 'index' %}'">Logout</button>
+
+        <h2>Cars Status</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Vehicle Name</th>
+                    <th>Category</th>
+                    <th>Price per Day</th>
+                    <th>Image</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for car in pending_cars %}
+                    <tr>
+                        <td>{{ car.name }}</td>
+                        <td>{{ car.category }}</td>
+                        <td>{{ car.price_per_day }}</td>
+                        <td><img src="{{ car.image.url }}" alt="Car Image"></td>
+                        <td>{{ car.description }}</td>
+                        <td class="action-buttons">
+                            <a href="{% url 'approve_vehicle' car.id %}"><button class="approve-btn">Approve</button></a>
+                            <a href="{% url 'reject_vehicle' car.id %}"><button class="reject-btn">Reject</button></a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h2>Bikes Status</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Vehicle Name</th>
+                    <th>Category</th>
+                    <th>Price per Day</th>
+                    <th>Image</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bike in pending_bikes %}
+                    <tr>
+                        <td>{{ bike.name }}</td>
+                        <td>{{ bike.category }}</td>
+                        <td>{{ bike.price_per_day }}</td>
+                        <td><img src="{{ bike.image.url }}" alt="Bike Image"></td>
+                        <td>{{ bike.description }}</td>
+                        <td class="action-buttons">
+                            <a href="{% url 'approve_bike' bike.id %}"><button class="approve-btn">Approve</button></a>
+                            <a href="{% url 'reject_bike' bike.id %}"><button class="reject-btn">Reject</button></a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+         <h2>Vans Status</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Vehicle Name</th>
+                    <th>Category</th>
+                    <th>Price per Day</th>
+                    <th>Image</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for van in pending_vans %}
+                    <tr>
+                        <td>{{ van.name }}</td>
+                <td>{{ van.category }}</td>
+                        <td>{{ van.price_per_day }}</td>
+                        <td><img src="{{ van.image.url }}" alt="Van Image"></td>
+                        <td>{{ van.description }}</td>
+                        <td class="action-buttons">
+                            <a href="{% url 'approve_van' van.id %}"><button class="approve-btn">Approve</button></a>
+                            <a href="{% url 'reject_van' van.id %}"><button class="reject-btn">Reject</button></a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h2>Car Updates</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Vehicle Name</th>
+                    <th>Category</th>
+                    <th>Price per Day</th>
+                    <th>Image</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for update in pending_updates %}
+                    <tr>
+                        <td>{{ update.car.name }}</td>
+                        <td>{{ update.category }}</td>
+                        <td>{{ update.price_per_day }}</td>
+                        <td>
+                            {% if update.image %}
+                                <img src="{{ update.image.url }}" alt="Car Image">
+                            {% else %}
+                                No Image
+                            {% endif %}
+                        </td>
+                        <td>{{ update.description }}</td>
+                        <td class="action-buttons">
+                            <a href="{% url 'approve_updatecar' update.id %}"><button class="approve-btn">Approve</button></a>
+                            <a href="{% url 'reject_updatecar' update.id %}"><button class="reject-btn">Reject</button></a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6">No pending updates available.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h2>Bike Updates</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Bike Name</th>
+                    <th>Category</th>
+                    <th>Price per Day</th>
+                    <th>Image</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for update in pending_bikeupdate %}
+                    <tr>
+                        <td>{{ update.bike.name }}</td>
+                        <td>{{ update.category }}</td>
+                        <td>{{ update.price_per_day }}</td>
+                        <td>
+                            {% if update.image %}
+                                <img src="{{ update.image.url }}" alt="Bike Image">
+                            {% else %}
+                                No Image
+                            {% endif %}
+                        </td>
+                        <td>{{ update.description }}</td>
+                        <td class="action-buttons">
+                            <a href="{% url 'approve_updatebike' update.id %}"><button class="approve-btn">Approve</button></a>
+                            <a href="{% url 'reject_updatebike' update.id %}"><button class="reject-btn">Reject</button></a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6">No pending bike updates available.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h2>Van Updates</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Van Name</th>
+                    <th>Category</th>
+                    <th>Price per Day</th>
+                    <th>Image</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for update in pending_vanupdate %}
+                    <tr>
+                        <td>{{ update.van.name }}</td>
+                        <td>{{ update.category }}</td>
+                        <td>{{ update.price_per_day }}</td>
+                        <td>
+                            {% if update.image %}
+                                <img src="{{ update.image.url }}" alt="Van Image">
+                            {% else %}
+                                No Image
+                            {% endif %}
+                        </td>
+                        <td>{{ update.description }}</td>
+                        <td class="action-buttons">
+                            <a href="{% url 'approve_updatevan' update.id %}"><button class="approve-btn">Approve</button></a>
+                            <a href="{% url 'reject_updatevan' update.id %}"><button class="reject-btn">Reject</button></a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6">No pending van updates available.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
