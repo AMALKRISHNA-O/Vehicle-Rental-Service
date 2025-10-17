@@ -1,4 +1,4 @@
-it has environment 
-activate it
-admin  it is the user name of super user
-admin123 it is the password
+It has environment vehicle.
+Activate the environment.
+Admin, it is the user name of superuser.
+admin123, it is the password.
